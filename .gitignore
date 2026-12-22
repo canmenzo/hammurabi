@@ -1,3 +1,6 @@
 target/
 *.wav
 /target-*
+
+# Working notes stay local
+PLAN.md

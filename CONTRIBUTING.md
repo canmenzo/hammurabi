@@ -77,4 +77,4 @@ Some tests need downloaded models and are skipped when they are missing. `hammur
 - Match the existing style: `cargo fmt`, no new warnings from clippy, comments only where the logic is not obvious.
 - Do not add new dependencies or network calls without explaining why in the pull request. Hammurabi promises that audio never leaves the computer; anything that touches the network gets extra review.
 - UI changes: include a screenshot.
-- By contributing you agree that your work is released under the [MIT License](LICENSE).
+- By contributing you agree that your work is released under the [GPL-3.0](LICENSE), with the additional permission in the [README](README.md#-license).

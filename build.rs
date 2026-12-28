@@ -5,7 +5,7 @@ fn main() {
         res.set_icon("assets/hammurabi.ico")
             .set("ProductName", "Hammurabi")
             .set("FileDescription", "Hammurabi")
-            .set("LegalCopyright", "Copyright (c) 2026 Can Ozmen");
+            .set("LegalCopyright", "Copyright (c) 2026 menzo");
         res.compile().expect("compile Windows resources");
     }
     // ONNX Runtime's CoreML code calls clang's __isPlatformVersionAtLeast (compiler-rt), which

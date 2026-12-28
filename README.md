@@ -55,7 +55,11 @@ Captions follow speech by a bit over half a second. A stream can hide that: dela
 
 ## 📄 License
 
-[MIT](LICENSE). Some downloads have their own licenses:
+Copyright (c) 2026 menzo. [GPL-3.0](LICENSE): you may use, change and share it, and if you distribute a changed version you have to share its source under the same license.
+
+Additional permission under GNU GPL version 3 section 7: you may link or combine Hammurabi with NVIDIA's CUDA libraries, or modified versions of them, and distribute the result.
+
+Some downloads have their own licenses:
 
 - [Gemma 4](https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf) (Natural translator): Apache-2.0
 - [Supertonic 3](https://huggingface.co/supertone-oss-archive/supertonic-3): OpenRAIL-M

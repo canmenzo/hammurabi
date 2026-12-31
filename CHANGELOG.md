@@ -4,6 +4,11 @@ All notable changes to Hammurabi are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+
+- Subtitles on screen: a window with a version number in its title is still found after the app
+  is updated, instead of being waited for under its old title.
+
 ## [0.7.14] - 2026-11-23
 
 ### Added

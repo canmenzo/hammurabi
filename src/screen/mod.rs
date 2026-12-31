@@ -91,6 +91,42 @@ pub enum ScreenEvent {
     Error(String),
 }
 
+/// The first of `titles` that holds `part`, letter case aside, or else the first that does with
+/// every version number (2.2.4) taken for the same.
+#[cfg(any(windows, test))]
+fn matching(part: &str, titles: &[&str]) -> Option<usize> {
+    let part = part.to_lowercase();
+    let holds = |title: &&str| title.to_lowercase().contains(&part);
+    titles.iter().position(holds).or_else(|| {
+        let any = any_version(&part);
+        // Without a name beside the number, any app with a version would do.
+        if any == part || !any.chars().any(char::is_alphabetic) {
+            return None;
+        }
+        titles
+            .iter()
+            .position(|title| any_version(&title.to_lowercase()).contains(&any))
+    })
+}
+
+/// `title` with each version number, digits with a dot between them, as a lone "\0".
+#[cfg(any(windows, test))]
+fn any_version(title: &str) -> String {
+    let mut out = String::new();
+    let mut rest = title;
+    while let Some(at) = rest.find(|c: char| c.is_ascii_digit()) {
+        out.push_str(&rest[..at]);
+        rest = &rest[at..];
+        let end = rest
+            .find(|c: char| !c.is_ascii_digit() && c != '.')
+            .unwrap_or(rest.len());
+        let number = rest[..end].trim_end_matches('.');
+        out.push_str(if number.contains('.') { "\0" } else { number });
+        rest = &rest[number.len()..];
+    }
+    out + rest
+}
+
 #[cfg(windows)]
 pub use source::ScreenText;
 
@@ -350,6 +386,17 @@ mod source {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_updated_app_is_found_by_its_old_title() {
+        let open = ["Notes 1.0", "Veyra 2.2.7", "Veyra 2.2.4"];
+        assert_eq!(matching("veyra 2.2.4", &open), Some(2));
+        assert_eq!(matching("Veyra 2.2.4", &open[..2]), Some(1));
+        assert_eq!(matching("Veyra 2.2.4", &open[..1]), None);
+        assert_eq!(matching("2.2.4", &open[..1]), None);
+        // A number without a dot is no version.
+        assert_eq!(matching("Episode 3", &["Episode 4"]), None);
+    }
 
     #[test]
     fn a_part_of_the_band_is_a_part_of_the_picture_and_of_the_desktop() {

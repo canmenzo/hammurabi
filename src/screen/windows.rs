@@ -39,15 +39,13 @@ pub fn list() -> Vec<(HWND, String)> {
 }
 
 /// The frontmost window whose title holds `part` (letter case aside) and is not minimized:
-/// a minimized window is not drawn, so there is nothing to read in it.
+/// a minimized window is not drawn, so there is nothing to read in it. When there is none,
+/// the version numbers in the titles are left out of it: an updated app is the same app.
 pub fn find(part: &str) -> Option<HWND> {
-    let part = part.to_lowercase();
-    list()
-        .into_iter()
-        .find(|(w, title)| {
-            title.to_lowercase().contains(&part) && !unsafe { IsIconic(*w) }.as_bool()
-        })
-        .map(|(w, _)| w)
+    let mut open = list();
+    open.retain(|(w, _)| !unsafe { IsIconic(*w) }.as_bool());
+    let titles: Vec<&str> = open.iter().map(|(_, title)| title.as_str()).collect();
+    super::matching(part, &titles).map(|i| open[i].0)
 }
 
 /// Keeps Hammurabi's captions out of pictures taken of a display, or lets them in again: they
